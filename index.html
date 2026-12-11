@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Oficina do Word - Aprendizagem SENAI SIG / Correios</title>
+<meta name="description" content="Prática de digitação no Word com Menu Iniciar, Gerenciador de Tarefas, arquivos e pastas, PDF e entrega no Google Sala de Aula.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&family=Fira+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='4' y='3' width='22' height='26' rx='2' fill='%23164194'/%3E%3Crect x='22' y='8' width='7' height='6' fill='%23E84910'/%3E%3Cpath d='M9 11h10M9 16h10M9 21h7' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E">
+<style>
+/* IDEIA: um manual de bancada encadernado. Cada etapa é uma folha do fichário, com abas que saem pela lateral.
+   Na folha: à esquerda "Como fazer" (tutorial com a tela simulada), à direita "Sua vez" (o que o aluno faz e o site confere).
+   Identidade SENAI: azul 164194, azul 2549A5, laranja E84910, logo. Archivo (larga nos títulos) + Fira Mono. */
+:root{--az:#164194;--az2:#2549A5;--azc:#E6ECF7;--la:#E84910;--lac:#FDEBE3;--fundo:#DCE3EF;--tinta:#0F1A33;--suave:#4A5672;--linha:#CBD4E4;--ok:#137046;--okc:#DDF2E6;--err:#A3241A;--errc:#FBE4E0;--mono:"Fira Mono",Consolas,monospace}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--fundo);color:var(--tinta);font:16px/1.55 Archivo,"Segoe UI",system-ui,sans-serif;font-stretch:100%}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer;border:0;border-radius:6px;padding:10px 16px;font-weight:700;background:#fff;box-shadow:inset 0 0 0 1.5px var(--linha);min-height:42px}
+button:hover{box-shadow:inset 0 0 0 1.5px var(--az2)}
+button:disabled{opacity:.45;cursor:not-allowed}
+button:focus-visible,input:focus-visible,textarea:focus-visible,label:focus-within{outline:3px solid var(--la);outline-offset:2px}
+.az{background:var(--az2);color:#fff;box-shadow:none}.az:hover{background:var(--az);box-shadow:none}
+.la{background:var(--la);color:#fff;box-shadow:none}.la:hover{background:#C93C0A;box-shadow:none}
+kbd{font:700 12.5px var(--mono);border:1.5px solid var(--linha);border-bottom-width:3px;border-radius:4px;padding:0 6px;background:#fff}
+code,.mono{font-family:var(--mono)}code{font-size:14px;background:var(--azc);border-radius:3px;padding:1px 6px}
+/* capa */
+.capa{background:#fff;border-bottom:5px solid var(--az)}
+.capa .in{max-width:1180px;margin:0 auto;padding:14px 22px;display:flex;align-items:center;gap:20px}
+.capa img{height:30px}
+.capa h1{margin:0;font-size:22px;font-stretch:118%;font-weight:800;color:var(--az);letter-spacing:-.01em}
+.capa .qm{margin-left:auto;text-align:right;font-size:14px;color:var(--suave)}.capa .qm b{display:block;color:var(--tinta);font-size:15px}
+/* fichário */
+.mesa{max-width:1180px;margin:26px auto 60px;padding:0 84px 0 22px;position:relative}
+.folha{background:#fff;border-radius:4px;box-shadow:0 1px 0 #B8C3D7,0 14px 30px -18px rgba(15,26,51,.45);position:relative;min-height:560px}
+.folha::before{content:"";position:absolute;left:22px;top:0;bottom:0;width:0;border-left:2px dotted #D8DFEC}
+.furos{position:absolute;left:8px;top:60px;display:flex;flex-direction:column;gap:130px}
+.furos i{width:14px;height:14px;border-radius:50%;background:var(--fundo);box-shadow:inset 0 2px 3px rgba(0,0,0,.18)}
+.abas{position:absolute;right:-66px;top:24px;display:flex;flex-direction:column;gap:6px;z-index:2}
+.aba{width:70px;padding:8px 6px 8px 14px;border-radius:0 8px 8px 0;background:#C9D4E8;color:#33415F;font-size:12px;font-weight:700;line-height:1.15;text-align:left;box-shadow:none;min-height:0;cursor:default}
+.aba b{display:block;font:800 18px Archivo,"Segoe UI",sans-serif;font-stretch:118%}
+.aba.feita{background:var(--az);color:#DCE6F8}.aba.agora{background:var(--la);color:#fff;width:78px}
+.topo-folha{padding:26px 34px 14px 50px;border-bottom:1.5px solid var(--linha);display:flex;gap:20px;align-items:flex-end;flex-wrap:wrap}
+.numero{font:800 64px/0.85 Archivo,"Segoe UI",sans-serif;font-stretch:125%;color:var(--la)}
+.topo-folha h2{margin:0;font-size:30px;line-height:1.1;font-stretch:115%;font-weight:800;color:var(--az)}
+.topo-folha p{margin:4px 0 0;color:var(--suave);max-width:700px}
+.corpo{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr)}
+.como{padding:22px 26px 30px 50px;background:#F5F8FD;border-right:1.5px solid var(--linha)}
+.vez{padding:22px 32px 30px}
+.rot{font:800 13px Archivo,"Segoe UI",sans-serif;font-stretch:115%;color:var(--az2);margin:0 0 10px;display:flex;align-items:center;gap:8px}
+.rot::after{content:"";flex:1;height:1.5px;background:var(--linha)}
+.vez .rot{color:var(--la)}
+.passos{margin:0 0 14px;padding:0;list-style:none;counter-reset:p}
+.passos li{counter-increment:p;position:relative;padding:4px 0 8px 36px}
+.passos li::before{content:counter(p);position:absolute;left:0;top:3px;width:24px;height:24px;border-radius:50%;background:var(--az);color:#fff;font:800 13px/24px Archivo,"Segoe UI",sans-serif;text-align:center}
+.dica{border-left:4px solid var(--la);background:var(--lac);padding:10px 14px;margin:12px 0;font-size:15px}
+.msg{font-weight:700;min-height:26px;margin-top:12px}.msg.ok{color:var(--ok)}.msg.err{color:var(--err)}.msg ul{margin:4px 0 0;font-weight:500}
+.rodape{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:16px}
+.lib{font-size:13px;min-height:32px;padding:4px 10px;font-weight:600;color:var(--suave)}
+.libs{display:none;width:150px;border:1.5px solid var(--linha);border-radius:6px;padding:6px 10px}
+.sub{display:flex;flex-wrap:wrap;gap:4px;margin:0 0 14px}
+.sub span{font-size:13px;font-weight:700;padding:3px 10px;border-radius:3px;background:#EEF2F8;color:var(--suave)}
+.sub span.ok{background:var(--okc);color:var(--ok)}.sub span.on{background:var(--az2);color:#fff}
+.inp{border:1.5px solid var(--linha);border-radius:6px;padding:10px 12px;background:#fff;width:100%}
+.ops{display:grid;gap:8px}.ops button{text-align:left;font-weight:600}
+.ops button.certa{background:var(--okc);color:var(--ok);box-shadow:inset 0 0 0 1.5px var(--ok);opacity:1}
+.ops button.errada{color:var(--err);box-shadow:inset 0 0 0 1.5px var(--err)}
+.envia{display:inline-flex;gap:10px;align-items:center;cursor:pointer;background:var(--az);color:#fff;font-weight:700;border-radius:6px;padding:11px 18px;position:relative}
+.envia input{position:absolute;opacity:0;width:1px;height:1px}
+.check{display:flex;gap:10px;align-items:flex-start;margin:8px 0;font-weight:600}
+.check input{width:20px;height:20px;margin-top:2px;accent-color:var(--az)}
+.modelo{font:16px/1.7 Archivo,"Segoe UI",sans-serif;background:#fff;border:1.5px solid var(--linha);padding:16px 20px;white-space:pre-wrap}
+.erros{font-size:15px}.erros td{padding:3px 10px 3px 0}.erros .e{color:var(--err);font-family:var(--mono)}.erros .c{color:var(--ok);font-family:var(--mono)}
+.res{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:12px 0}
+.res div{background:#F5F8FD;border:1.5px solid var(--linha);padding:10px 12px;font-size:14px}.res b{display:block;font:800 24px Archivo,"Segoe UI",sans-serif;font-stretch:115%;color:var(--az)}
+/* telas simuladas */
+.sim{border:1.5px solid #9EABC4;border-radius:8px;overflow:hidden;background:#fff;font-size:14px;user-select:none}
+.sim .tb{background:#EEF1F6;border-bottom:1px solid var(--linha);padding:6px 10px;font-weight:700;font-size:13px;display:flex;justify-content:space-between}
+.etiq{display:inline-block;font:700 11px Archivo,"Segoe UI",sans-serif;background:#FFF3C4;color:#6B5200;border-radius:3px;padding:1px 6px;margin-left:6px}
+.desk{background:linear-gradient(160deg,#2C4F9E,#5B86D6);height:300px;position:relative}
+.bar{position:absolute;left:0;right:0;bottom:0;height:40px;background:rgba(230,236,247,.92);display:flex;justify-content:center;align-items:center;gap:6px}
+.bar button{min-height:30px;padding:3px 8px;font-size:12px;box-shadow:none;background:transparent}
+.bar .win{width:30px;height:30px;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:2px;padding:6px}
+.bar .win i{background:var(--az2);display:block}
+.ini{position:absolute;left:50%;transform:translateX(-50%);bottom:46px;width:min(380px,92%);background:#F7F9FC;border-radius:8px;box-shadow:0 10px 30px rgba(0,0,0,.35);padding:12px}
+.ini .bus{border:1.5px solid var(--linha);border-radius:16px;padding:6px 12px;background:#fff;width:100%;font-size:14px}
+.ini .gr{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:10px}
+.ini .gr button,.ini .lst button{font-size:12px;min-height:36px;padding:4px;box-shadow:none;background:transparent;font-weight:600}
+.ini .gr button:hover,.ini .lst button:hover{background:var(--azc)}
+.ini .rod{display:flex;justify-content:space-between;align-items:center;margin-top:10px;border-top:1px solid var(--linha);padding-top:8px}
+.ini .rod button{min-height:30px;font-size:12px;padding:4px 8px}
+.ctx{position:fixed;z-index:30;background:#fff;border-radius:6px;box-shadow:0 10px 30px rgba(0,0,0,.25);padding:6px;min-width:190px}
+.ctx button{display:block;width:100%;text-align:left;box-shadow:none;min-height:34px;font-weight:500;font-size:14px}
+.tm table{width:100%;border-collapse:collapse}.tm th{font-size:12px;color:var(--suave);text-align:left;padding:5px 10px;border-bottom:1px solid var(--linha)}.tm td{padding:6px 10px;font-size:13px}
+.tm tr.sel td{background:#D7E3F7}.tm tr[data-n]{cursor:default}
+.tm .nr{color:var(--err);font-weight:700}
+.tm .tbar{display:flex;justify-content:space-between;align-items:center;padding:6px 10px;border-bottom:1px solid var(--linha)}
+.tm .tbar button{min-height:30px;font-size:12px;padding:3px 10px}
+/* sala simulada */
+.sala .sh{display:flex;gap:4px;border-bottom:1px solid var(--linha);padding:0 10px;background:#fff}
+.sala .sh button{box-shadow:none;border-radius:0;font-size:14px;font-weight:600;min-height:40px;padding:6px 12px;background:transparent;border-bottom:3px solid transparent}
+.sala .sh button.on{border-bottom-color:var(--az2);color:var(--az2)}
+.sala .ban{margin:12px;border-radius:8px;background:linear-gradient(120deg,var(--az),var(--az2));color:#fff;padding:18px 16px}
+.sala .ban b{display:block;font-size:20px;font-stretch:112%}
+.sala .cont{padding:4px 12px 14px}
+.post{border:1px solid var(--linha);border-radius:8px;padding:10px 12px;margin:8px 0;display:flex;gap:10px;align-items:center;cursor:pointer;background:#fff;text-align:left;width:100%;box-shadow:none;font-weight:500}
+.post .bo{width:30px;height:30px;border-radius:50%;background:var(--az2);flex:none}
+.det{display:grid;grid-template-columns:1fr 230px;gap:12px;padding:12px}
+.det .card{border:1px solid var(--linha);border-radius:8px;padding:12px;align-self:start}
+.alvoS{border-radius:4px;cursor:pointer}
+.alvoS:hover{outline:2px dashed #9EABC4}
+.st{font-weight:700;font-size:13px}.st.at{color:#1E7A3E}.st.en{color:var(--suave)}
+.anx{display:flex;justify-content:space-between;align-items:center;border:1px solid var(--linha);border-radius:6px;padding:6px 8px;margin:6px 0;font-size:13px}
+.anx button{min-height:24px;padding:0 8px;font-size:12px;box-shadow:none}
+.menu{border:1px solid var(--linha);border-radius:6px;box-shadow:0 8px 20px rgba(0,0,0,.15);background:#fff;margin:6px 0}
+.menu button{display:block;width:100%;text-align:left;box-shadow:none;min-height:34px;font-weight:500;font-size:13px;border-radius:0}
+.dlg{position:absolute;inset:0;background:rgba(15,26,51,.45);display:flex;align-items:center;justify-content:center}
+.dlg>div{background:#fff;border-radius:8px;padding:16px;width:min(320px,92%)}
+.veu{position:fixed;inset:0;background:rgba(15,26,51,.6);display:none;align-items:center;justify-content:center;z-index:40;padding:16px}.veu.on{display:flex}
+.jan{background:#fff;border-radius:4px;max-width:540px;width:100%;border-top:6px solid var(--la)}
+.jan .jt{padding:16px 22px 0;font-weight:800;font-size:22px;font-stretch:115%;color:var(--az)}.jan .jc{padding:8px 22px}.jan .jr{padding:12px 22px 18px;display:flex;justify-content:flex-end}
+.jan label{display:block;font-weight:700;margin:12px 0 4px}
+.tur{display:flex;gap:8px;flex-wrap:wrap}.tur button.on{background:var(--az2);color:#fff;box-shadow:none}
+.pdf{display:none}
+.fimc{padding:22px 34px 30px 50px}
+@media (max-width:980px){.fimc{padding:18px 16px}.mesa{padding:0 12px}.abas{position:static;flex-direction:row;overflow-x:auto;margin-bottom:6px}.aba{border-radius:8px 8px 0 0;width:auto;flex:0 0 auto;padding:6px 12px}.aba.agora{width:auto}.corpo{grid-template-columns:1fr}.como{border-right:0;border-bottom:1.5px solid var(--linha);padding-left:26px}.topo-folha{padding-left:26px}.furos,.folha::before{display:none}.det{grid-template-columns:1fr}.capa .qm{display:none}.numero{font-size:46px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media print{@page{size:A4;margin:13mm}body{background:#fff;font-size:10pt}.capa,.mesa,.veu{display:none!important}.pdf{display:block}
+ .pdf .pc{display:flex;align-items:center;gap:12px;border-bottom:3px solid #164194;padding-bottom:8px}.pdf .pc img{height:30px}.pdf .pc b{display:block;font-size:11pt}.pdf .pc span{font-size:9pt;color:#4A5672}
+ .pdf h1{font-size:18pt;margin:10px 0 2px;color:#164194}.pdf table{width:100%;border-collapse:collapse;margin:6px 0}.pdf th,.pdf td{border:1px solid #AEB8CA;padding:4px 6px;text-align:left}.pdf thead th{background:#164194;color:#fff}.pdf .d th{background:#EEF2F7;width:18%}
+ *{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<header class="capa"><div class="in"><img src="assets/senai-azul.png" alt="SENAI"><h1>Oficina do Word</h1><div class="qm" id="qm"></div></div></header>
+<div class="mesa"><nav class="abas" id="abas" aria-label="Etapas"></nav><article class="folha" id="folha" aria-live="polite"></article></div>
+<div class="veu" id="veu"><div class="jan" id="jan"></div></div>
+<section class="pdf" id="pdf" aria-hidden="true"></section>
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const sem=t=>String(t||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().trim();
+const mix=a=>a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(v=>v[1]);
+const OK='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="m5 12.5 4.5 4.5L19 7"/></svg>';
+let S=null;try{S=JSON.parse(localStorage.getItem('oficina-word')||'null')}catch(e){}
+const salva=()=>{try{localStorage.setItem('oficina-word',JSON.stringify(S))}catch(e){}};
+let actx=null;function som(f){try{actx=actx||new AudioContext();f.forEach((h,i)=>{const o=actx.createOscillator(),g=actx.createGain();o.frequency.value=h;const t=actx.currentTime+i*.08;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.08,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+.2);o.connect(g).connect(actx.destination);o.start(t);o.stop(t+.22)})}catch(e){}}
+const prim=()=>sem(S.nome.split(' ')[0]).replace(/[^a-z]/g,'');
+const cod=()=>{if(!S.cod){S.cod=String(1000+Math.floor(Math.random()*9000));salva()}return S.cod};
+function lerTexto(f){return new Promise(ok=>{const r=new FileReader();r.onload=()=>ok(String(r.result||''));r.onerror=()=>ok('');r.readAsText(f)})}
+async function lerDocx(f){const b=new Uint8Array(await f.arrayBuffer());const v=new DataView(b.buffer);let e=-1;for(let i=b.length-22;i>=Math.max(0,b.length-70000);i--)if(v.getUint32(i,true)===0x06054b50){e=i;break}if(e<0)return null;
+ let p=v.getUint32(e+16,true);const n=v.getUint16(e+10,true);const td=new TextDecoder();
+ for(let k=0;k<n;k++){const met=v.getUint16(p+10,true),cs=v.getUint32(p+20,true),nl=v.getUint16(p+28,true),xl=v.getUint16(p+30,true),cl=v.getUint16(p+32,true),off=v.getUint32(p+42,true);const nome=td.decode(b.subarray(p+46,p+46+nl));p+=46+nl+xl+cl;
+  if(nome!=='word/document.xml')continue;const ln=v.getUint16(off+26,true),lx=v.getUint16(off+28,true);const d=b.subarray(off+30+ln+lx,off+30+ln+lx+cs);
+  if(met===0)return td.decode(d);try{return await new Response(new Blob([d]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).text()}catch(x){return null}}return null}
+
+// ---------- motor ----------
+const E=[];let trava=-1;
+function folha(o){const i=S.i,e=E[i];
+ $('#abas').innerHTML=E.map((x,k)=>`<div class="aba ${k<i?'feita':k===i?'agora':''}"><b>${k+1}</b>${x.aba}</div>`).join('')+`<div class="aba ${i>=E.length?'agora':''}"><b>${OK.replace('18','16').replace('18','16')}</b>Fim</div>`;
+ $('#folha').innerHTML=`<div class="furos"><i></i><i></i><i></i></div><div class="topo-folha"><div class="numero">${String(i+1).padStart(2,'0')}</div><div><h2>${e.t}</h2><p>${e.p}</p></div></div><div class="corpo"><section class="como"><p class="rot">Como fazer</p>${e.como}</section><section class="vez"><p class="rot">Sua vez</p><div id="w"></div><div class="msg" id="msg"></div><div class="rodape"><button class="lib" id="lib">Instrutor: liberar etapa</button><input class="libs" id="libs" type="password" placeholder="senha + Enter"></div></section></div>`;
+ $('#lib').onclick=()=>{$('#lib').style.display='none';$('#libs').style.display='inline-block';$('#libs').focus()};$('#libs').onkeydown=ev=>{if(ev.key==='Enter'&&sem(ev.target.value)==='senai'){S.lib=(S.lib||0)+1;pronto(50)}};
+ window.scrollTo({top:0,behavior:'smooth'})}
+const erro=t=>{S.err[S.i]=(S.err[S.i]||0)+1;salva();som([220,170]);if(t){$('#msg').className='msg err';$('#msg').innerHTML=t}};
+const certo=t=>{som([660,880]);$('#msg').className='msg ok';$('#msg').innerHTML=OK+' '+t};
+const limpa=()=>{$('#msg').className='msg';$('#msg').innerHTML=''};
+function pronto(forca){if(trava===S.i)return;trava=S.i;const e=S.err[S.i]||0;S.pt[S.i]=forca||Math.max(40,100-8*e);S.i++;salva();som([523,659,784]);$('#msg').className='msg ok';$('#msg').innerHTML=OK+' Etapa concluída. Virando a folha…';setTimeout(roda,1300)}
+function roda(){$('#qm').innerHTML=`<b>${esc(S.nome)}</b>${S.turma==='Manhã'?'APB.035.008, manhã':'APB.035.009, tarde'}`;$$('.ctx').forEach(x=>x.remove());if(S.i>=E.length)return fim();folha();E[S.i].run()}
+function partes(nomes,fns){let k=0;const w=$('#w');w.innerHTML='<div class="sub" id="sub"></div><div id="ww"></div>';const barra=()=>$('#sub').innerHTML=nomes.map((n,i)=>`<span class="${i<k?'ok':i===k?'on':''}">${esc(n)}</span>`).join('');
+ const vai=()=>{barra();limpa();if(k>=fns.length){pronto();return}let feito=false;fns[k](()=>{if(feito)return;feito=true;k++;setTimeout(vai,700)})};vai()}
+function quiz(alvo,pergs,fim){let i=0;const m=()=>{const p=pergs[i];alvo.innerHTML=`<p style="font-size:19px;font-weight:700;margin:4px 0 10px">${p[0]} <span style="font-size:14px;color:var(--suave);font-weight:500">(${i+1} de ${pergs.length})</span></p><div class="ops">${mix([p[1],...p[2]]).map(o=>`<button>${esc(o)}</button>`).join('')}</div>`;
+ alvo.querySelectorAll('.ops button').forEach(b=>b.onclick=()=>{if(b.textContent===p[1]){b.classList.add('certa');alvo.querySelectorAll('.ops button').forEach(x=>x.disabled=true);som([660]);i++;setTimeout(()=>i>=pergs.length?fim():m(),550)}else{b.classList.add('errada');b.disabled=true;erro()}})};m()}
+let aoVoltar=null,saiu=false;
+addEventListener('blur',()=>saiu=true);addEventListener('focus',()=>{if(saiu&&S){saiu=false;aoVoltar&&aoVoltar()}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)saiu=true;else if(saiu&&S){saiu=false;aoVoltar&&aoVoltar()}});
+function noReal(alvo,txt,nx){alvo.innerHTML=`<div class="dica"><b>Agora no computador de verdade.</b> ${txt}</div><p id="rs" style="font-weight:700;color:var(--suave)">Esperando você ir e voltar…</p>`;aoVoltar=()=>{aoVoltar=null;const r=$('#rs');if(r){r.style.color='var(--ok)';r.innerHTML=OK+' Vi que você saiu da página e voltou.'}som([660]);setTimeout(nx,900)}}
+const pastaArq=n=>`<svg width="20" height="20" viewBox="0 0 24 24" fill="${n?'#2549A5':'#E8B23A'}"><path d="${n?'M6 2.5h8l5 5v13a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-17a1 1 0 0 1 1-1z':'M3 6.5A1.5 1.5 0 0 1 4.5 5H9l2 2.5h8.5A1.5 1.5 0 0 1 21 9v9.5a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18.5z'}"/></svg>`;
+const ctxMenu=(ev,ops,cb)=>{$$('.ctx').forEach(x=>x.remove());const m=document.createElement('div');m.className='ctx';m.innerHTML=ops.map(o=>`<button>${o}</button>`).join('');m.style.left=Math.min(ev.clientX,innerWidth-210)+'px';m.style.top=Math.min(ev.clientY,innerHeight-60-ops.length*36)+'px';document.body.appendChild(m);m.querySelectorAll('button').forEach(b=>b.onclick=()=>{m.remove();cb(b.textContent)})};
+addEventListener('click',e=>{if(!e.target.closest('.ctx'))$$('.ctx').forEach(x=>x.remove())},true);
+
+// ---------- 1. Menu Iniciar ----------
+const APPS=['Word','Excel','PowerPoint','Calculadora','Bloco de Notas','Explorador de Arquivos','Configurações','Paint','Google Chrome','Microsoft Edge','Gerenciador de Tarefas','Ferramenta de Captura'];
+function menuSim(alvo,tarefa,nx){let aberto=false,busca='',fixados=['Explorador de Arquivos','Google Chrome'];
+ const m=()=>{alvo.innerHTML=`<div class="sim"><div class="tb">Área de trabalho<span class="etiq">simulação</span></div><div class="desk">${aberto?`<div class="ini"><input class="bus" id="bus" placeholder="Pesquisar aplicativos, configurações e documentos" value="${esc(busca)}" autocomplete="off">${busca?`<div class="lst" style="margin-top:8px">${APPS.filter(a=>sem(a).includes(sem(busca))).map(a=>`<button data-app="${a}" style="display:block;width:100%;text-align:left">${a} <span style="color:var(--suave);font-weight:400">· Aplicativo</span></button>`).join('')||'<p style="margin:6px;color:var(--suave)">Nenhum resultado.</p>'}</div>`:`<p style="margin:10px 2px 0;font-weight:700;font-size:12px">Fixado</p><div class="gr">${['Word','Excel','Configurações','Paint','Microsoft Edge','Ferramenta de Captura','Bloco de Notas','Fotos'].map(a=>`<button data-app="${a}">${a}</button>`).join('')}</div>`}<div class="rod"><span style="font-size:12px;font-weight:700">${esc(S.nome.split(' ')[0])}</span><button id="desl">Ligar/Desligar</button></div></div>`:''}<div class="bar"><button class="win" id="win" aria-label="Iniciar"><i></i><i></i><i></i><i></i></button>${fixados.map(f=>`<button>${f.split(' ')[0]}</button>`).join('')}</div></div></div>`;
+  $('#win').onclick=()=>{aberto=!aberto;busca='';m();if(aberto)$('#bus').focus()};
+  if(aberto){const b=$('#bus');b.oninput=()=>{busca=b.value;const p=b.selectionStart;m();const n=$('#bus');n.focus();n.setSelectionRange(p,p)};
+   $('#desl').onclick=()=>erro('Esse é o botão de desligar. Não é isso que o pedido quer.');
+   $$('[data-app]').forEach(x=>{x.onclick=()=>{const a=x.dataset.app;if(tarefa==='word'){if(a==='Word'&&busca){aberto=false;m();som([660]);nx()}else if(a==='Word')erro('Isso funciona, mas o pedido é usar a pesquisa: digite word.');else erro('Esse é o '+a+'. Procure o Word.')}else erro('Para fixar, use o botão direito.')};
+    x.oncontextmenu=ev=>{ev.preventDefault();const a=x.dataset.app;ctxMenu(ev,['Abrir','Executar como administrador','Fixar na barra de tarefas','Fixar em Iniciar','Desinstalar'],o=>{if(tarefa!=='fixar')return erro('Agora é só abrir o Word pela pesquisa.');if(o==='Desinstalar')return erro('Cuidado! Desinstalar apaga o programa.');if(o!=='Fixar na barra de tarefas')return erro('O pedido é: Fixar na barra de tarefas.');if(a!=='Calculadora')return erro('Você fixou o '+a+'. O pedido é a Calculadora.');fixados.push('Calculadora');aberto=false;m();som([660]);setTimeout(nx,700)})}})}};m()}
+E.push({aba:'Iniciar',t:'Menu Iniciar',p:'O Menu Iniciar é a porta de entrada dos programas. Quem pesquisa nele não perde tempo procurando ícone.',
+ como:`<ol class="passos"><li>Aperte a tecla <b>Windows</b> (ou clique no botão do Windows na barra de tarefas).</li><li>Sem clicar em nada, já <b>digite o nome</b> do programa: <code>word</code>, <code>calc</code>, <code>bloco</code>.</li><li>Aperte <kbd>Enter</kbd> para abrir o primeiro resultado.</li><li>Para deixar um programa sempre à mão: <b>botão direito</b> nele › <b>Fixar na barra de tarefas</b>.</li><li>O botão <b>Ligar/Desligar</b> fica no canto de baixo do Menu Iniciar.</li></ol><div class="dica">Não clique em <b>Desinstalar</b>: isso remove o programa do computador.</div>`,
+ run:()=>partes(['Pesquisar','Fixar','No computador','Perguntas'],[
+  nx=>{$('#ww').innerHTML='<p>Abra o Menu Iniciar da tela abaixo, <b>pesquise</b> o Word e abra.</p><div id="s"></div>';menuSim($('#s'),'word',nx)},
+  nx=>{$('#ww').innerHTML='<p>Agora fixe a <b>Calculadora</b> na barra de tarefas (pesquise e use o botão direito).</p><div id="s"></div>';menuSim($('#s'),'fixar',nx)},
+  nx=>noReal($('#ww'),'Aperte a tecla <b>Windows</b>, digite <b>word</b> e aperte <kbd>Enter</kbd>. Deixe o Word aberto (você vai usar mais tarde) e volte para esta página com <kbd>Alt</kbd>+<kbd>Tab</kbd>.',nx),
+  nx=>quiz($('#ww'),[['Qual tecla abre o Menu Iniciar?','A tecla Windows',['Alt','Ctrl','F1']],['Para achar um programa mais rápido no Iniciar, eu…','Digito o nome dele',['Procuro ícone por ícone','Reinicio o computador','Abro o Explorador']],['Para deixar um programa sempre na barra lá embaixo:','Botão direito › Fixar na barra de tarefas',['Botão direito › Desinstalar','Arrastar para a Lixeira','Apertar F5']],['Onde fica o botão para desligar o computador?','No Menu Iniciar, em Ligar/Desligar',['No Word','Na Lixeira','Na barra de endereço']]],nx)])});
+
+// ---------- 2. Gerenciador de Tarefas ----------
+function gerSim(alvo,modo,nx){let procs=[['Word','Não respondendo','12%','420 MB'],['Google Chrome','','8%','1.280 MB'],['Calculadora','','0%','35 MB'],['Explorador do Windows','','1%','95 MB'],['Spotify','','2%','310 MB'],['Bloco de Notas','','0%','12 MB']],sel=null;
+ const m=()=>{alvo.innerHTML=`<div class="sim tm"><div class="tb">Gerenciador de Tarefas<span class="etiq">simulação</span></div><div class="tbar"><b>Processos</b><button id="fin" ${sel?'':'disabled'}>Finalizar tarefa</button></div><table><thead><tr><th>Nome</th><th>Status</th><th>CPU</th><th>Memória</th></tr></thead><tbody>${procs.map(p=>`<tr data-n="${p[0]}" class="${sel===p[0]?'sel':''}"><td>${p[0]}</td><td class="${p[1]?'nr':''}">${p[1]}</td><td>${p[2]}</td><td>${p[3]}</td></tr>`).join('')}</tbody></table></div>`;
+  $$('.tm tr[data-n]').forEach(r=>r.onclick=()=>{sel=r.dataset.n;if(modo==='mem'){if(sel==='Google Chrome'){som([660]);m();setTimeout(nx,600)}else{erro('Esse não é o que mais usa memória. Compare a coluna Memória.');sel=null;m()}}else m()});
+  if(modo==='fim')$('#fin').onclick=()=>{if(!sel)return;if(sel==='Explorador do Windows'){erro('Cuidado! O Explorador do Windows cuida da barra de tarefas e das pastas. Não finalize o que você não conhece.');sel=null;m();return}if(sel!=='Word'){erro('Você fechou o '+sel+', que estava funcionando. Feche só o programa que não responde.');procs=procs.filter(p=>p[0]!==sel);sel=null;m();return}procs=procs.filter(p=>p[0]!=='Word');sel=null;m();som([660]);setTimeout(nx,700)};
+  else $('#fin').onclick=()=>erro('Agora não é para finalizar nada, só observar.')};m()}
+E.push({aba:'Gerenc.',t:'Gerenciador de Tarefas',p:'Quando um programa trava, não precisa desligar o computador: o Gerenciador de Tarefas fecha só o programa travado.',
+ como:`<ol class="passos"><li>Abra direto com <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Esc</kbd>. Também dá: botão direito na barra de tarefas › <b>Gerenciador de Tarefas</b>.</li><li>Na aba <b>Processos</b> aparecem os programas abertos. O travado mostra <b>Não respondendo</b>.</li><li>Clique uma vez no programa travado e depois em <b>Finalizar tarefa</b>.</li><li>As colunas <b>CPU</b> e <b>Memória</b> mostram quem está pesando no computador.</li><li>A aba <b>Desempenho</b> mostra os gráficos; <b>Aplicativos de inicialização</b> mostra o que abre sozinho quando o Windows liga.</li></ol><div class="dica">Só finalize o que você sabe o que é. Fechar o <b>Explorador do Windows</b> faz a barra de tarefas sumir.</div>`,
+ run:()=>partes(['Programa travado','Memória','No computador','Perguntas'],[
+  nx=>{$('#ww').innerHTML='<p>O Word travou. Finalize <b>só ele</b>.</p><div id="s"></div>';gerSim($('#s'),'fim',nx)},
+  nx=>{$('#ww').innerHTML='<p>O computador está lento. Clique no programa que está usando <b>mais memória</b>.</p><div id="s"></div>';gerSim($('#s'),'mem',nx)},
+  nx=>noReal($('#ww'),'Abra o Gerenciador de Tarefas de verdade com <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Esc</kbd>. Ache o Word e o navegador na lista, olhe a aba <b>Desempenho</b> e depois feche o Gerenciador e volte para cá. <b>Não finalize nada.</b>',nx),
+  nx=>quiz($('#ww'),[['Atalho que abre o Gerenciador de Tarefas direto:','Ctrl + Shift + Esc',['Ctrl + Alt + Tab','Windows + G','Alt + F4']],['Um programa travado aparece na lista como…','Não respondendo',['Suspenso para sempre','Desinstalado','Em execução rápida']],['Onde você vê o gráfico de uso da CPU e da memória?','Na aba Desempenho',['Na aba Processos, só o nome','No Menu Iniciar','Na Lixeira']],['Onde você vê os programas que abrem sozinhos quando o Windows liga?','Aplicativos de inicialização',['Histórico de aplicativos','Usuários','Detalhes do Word']],['Finalizei um programa travado. O que eu perco?','O que não estava salvo nele',['Todos os arquivos do computador','A internet','Nada nunca']]],nx)])});
+
+// ---------- 3. Pasta e arquivo baixado ----------
+E.push({aba:'Pasta',t:'Pasta da oficina e arquivo baixado',p:'Antes de digitar, prepare o lugar onde o trabalho vai ficar e traga para lá um arquivo que chegou em Downloads.',
+ como:`<ol class="passos"><li>Abra o Explorador de Arquivos com <b>Windows</b>+<kbd>E</kbd>.</li><li>Ligue as extensões: <b>Exibir › Mostrar › Extensões de nomes de arquivos</b>.</li><li>Entre em <b>Documentos</b> e crie uma pasta com <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>N</kbd>. Digite o nome e aperte <kbd>Enter</kbd>.</li><li>Para <b>mover</b> um arquivo: selecione, <kbd>Ctrl</kbd>+<kbd>X</kbd>, entre na pasta nova, <kbd>Ctrl</kbd>+<kbd>V</kbd>. Ele sai do lugar antigo.</li><li>Para <b>renomear</b>: selecione e aperte <kbd>F2</kbd>. Não apague a extensão.</li></ol><div class="dica">Copiar (<kbd>Ctrl</kbd>+<kbd>C</kbd>) deixa o arquivo nos dois lugares. Recortar (<kbd>Ctrl</kbd>+<kbd>X</kbd>) muda de lugar.</div>`,
+ run:()=>{const C=cod();$('#w').innerHTML=`<ol class="passos"><li>Em <b>Documentos</b>, crie a pasta <b>Digitacao</b> (sem acento).</li><li>Clique em <button class="az" id="bx" style="min-height:34px;padding:4px 12px">Baixar instruções</button>. O arquivo <b>instrucoes-oficina.txt</b> vai para Downloads.</li><li><b>Mova</b> (recortar e colar) esse arquivo de Downloads para dentro de <b>Digitacao</b>.</li><li>Renomeie para <b>leia-me.txt</b>.</li><li>Escolha a pasta Digitacao aqui:</li></ol><label class="envia">Escolher a pasta Digitacao<input type="file" id="fl" webkitdirectory></label><p style="font-size:14px;color:var(--suave)">O navegador pergunta se pode carregar: clique em Carregar. Nada sai do computador.</p>`;
+  $('#bx').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['Oficina do Word - instrucoes\r\nCodigo da oficina: '+C+'\r\nGuarde este arquivo na pasta Digitacao com o nome leia-me.txt\r\n'],{type:'text/plain'}));a.download='instrucoes-oficina.txt';document.body.appendChild(a);a.click();a.remove()};
+  $('#fl').onchange=async()=>{const fs=[...$('#fl').files];$('#fl').value='';if(!fs.length)return erro('A pasta está vazia ou não foi escolhida.');const r=(fs[0].webkitRelativePath||'').split('/')[0];if(sem(r)!=='digitacao')return erro(`Você escolheu “${esc(r)}”. Escolha a pasta Digitacao.`);
+   const nm=fs.map(f=>sem(f.webkitRelativePath));const z=[];if(nm.some(n=>/^digitacao\/instrucoes-oficina( \(\d+\))?\.txt$/.test(n)))z.push('O arquivo ainda está com o nome instrucoes-oficina.txt. Renomeie com F2 para leia-me.txt.');
+   const l=fs.find(f=>sem(f.webkitRelativePath)==='digitacao/leia-me.txt');if(!l){if(nm.includes('digitacao/leia-me'))z.push('O arquivo ficou sem a extensão .txt.');else if(!z.length)z.push('Não achei o leia-me.txt dentro de Digitacao.')}else if(!(await lerTexto(l)).includes(C))z.push('Esse leia-me.txt não é o arquivo baixado agora (o código não confere).');
+   if(z.length)erro('Confira:<ul>'+z.map(x=>'<li>'+x+'</li>').join('')+'</ul>');else{certo('Pasta pronta e arquivo no lugar.');pronto()}}}});
+
+// ---------- 4. Digitação no Word ----------
+const MODELO=['O Jovem Aprendiz tem um papel importante no setor. Ele organiza documentos, confere informações e ajuda a equipe a cumprir os prazos do dia. Para isso, precisa usar o computador com atenção: digitar sem erros, salvar os arquivos no lugar certo e entregar cada tarefa no prazo combinado.',
+ 'No Word, é possível formatar o texto, corrigir a ortografia e salvar o documento em PDF. No Google Sala de Aula, o aluno encontra as atividades, lê as instruções, anexa o arquivo e clica em Entregar. Depois disso, o status muda para "Entregue" e o instrutor pode avaliar o trabalho.'];
+const norm=t=>String(t).replace(/[“”«»]/g,'"').replace(/[‘’]/g,"'").replace(/ /g,' ').replace(/\s+/g,' ').trim();
+function compara(certo,dig){const a=norm(certo).split(' '),b=norm(dig).split(' ').filter(Boolean);const n=a.length,m=b.length;const L=Array.from({length:n+1},()=>new Uint16Array(m+1));
+ for(let i=n-1;i>=0;i--)for(let j=m-1;j>=0;j--)L[i][j]=a[i]===b[j]?L[i+1][j+1]+1:Math.max(L[i+1][j],L[i][j+1]);
+ const er=[];let i=0,j=0;while(i<n&&j<m){if(a[i]===b[j]){i++;j++}else if(L[i+1][j+1]>=L[i+1][j]&&L[i+1][j+1]>=L[i][j+1]){er.push([a[i],b[j]]);i++;j++}else if(L[i+1][j]>=L[i][j+1]){er.push([a[i],'']);i++}else{er.push(['',b[j]]);j++}}
+ while(i<n)er.push([a[i++],'']);while(j<m)er.push(['',b[j++]]);
+ return {prec:Math.round(100*L[0][0]/Math.max(n,m)),er}}
+E.push({aba:'Word',t:'Digitação no Word',p:'A parte principal da oficina: digitar o texto no Word, formatar e salvar na pasta certa. O site abre o arquivo e confere palavra por palavra.',
+ como:`<ol class="passos"><li>No Word, <b>Documento em branco</b>.</li><li>Digite o título, aperte <kbd>Enter</kbd> e digite os dois parágrafos. Por último, a linha <b>Digitado por: seu nome completo</b>.</li><li>Selecione tudo (<kbd>Ctrl</kbd>+<kbd>T</kbd> no Word em português) e escolha a fonte <b>Arial</b>, tamanho <b>12</b>.</li><li>Título: selecione, <b>negrito</b> (<kbd>Ctrl</kbd>+<kbd>N</kbd>), <b>centralizado</b> (<kbd>Ctrl</kbd>+<kbd>E</kbd>) e tamanho <b>14</b>.</li><li>Os dois parágrafos: <b>justificados</b> (<kbd>Ctrl</kbd>+<kbd>J</kbd>).</li><li>A linha do nome: <b>alinhada à direita</b> (<kbd>Ctrl</kbd>+<kbd>G</kbd>).</li><li>Palavra com <b>sublinhado vermelho</b> está errada: botão direito nela para ver a correção.</li><li>Salve com <kbd>F12</kbd> em <b>Documentos › Digitacao</b>.</li></ol><div class="dica">No Word em português, <kbd>Ctrl</kbd>+<kbd>B</kbd> salva e <kbd>Ctrl</kbd>+<kbd>T</kbd> seleciona tudo.</div>`,
+ run:()=>{const nome='digitacao-'+prim()+'.docx';$('#w').innerHTML=`<p>Digite no Word exatamente este texto, com acentos, vírgulas e aspas. Não dá para copiar daqui.</p><div class="modelo" id="mod" style="user-select:none"><b style="display:block;text-align:center">Prática de digitação</b>\n${MODELO.join('\n\n')}\n\n<span style="display:block;text-align:right">Digitado por: ${esc(S.nome)}</span></div><p style="margin-top:14px">Salve como <b>${nome.replace('.docx','')}</b> em <b>Documentos › Digitacao</b> e escolha o arquivo:</p><label class="envia">Escolher o arquivo do Word<input type="file" id="fd" accept=".docx"></label><div id="rel"></div>`;
+  $('#mod').oncopy=e=>{e.preventDefault();erro('Aqui não vale copiar: digite no Word.')};$('#mod').oncontextmenu=e=>e.preventDefault();
+  $('#fd').onchange=async()=>{const f=$('#fd').files[0];$('#fd').value='';if(!f)return;if(!/\.docx$/i.test(f.name))return erro('Esse arquivo não é .docx. Salve pelo Word.');const x=await lerDocx(f);if(!x)return erro('Não consegui abrir o arquivo. Salve de novo no Word e escolha outra vez.');
+   const so=p=>p.replace(/<w:tab\/>/g,' ').replace(/<[^>]+>/g,'').replace(/&quot;/g,'"').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&apos;/g,"'");const pars=x.split('</w:p>').map(p=>({x:p,t:norm(so(p))})).filter(p=>p.t);
+   const z=[];if(f.name.toLowerCase().replace(/\s*\(\d+\)/,'')!==nome)z.push('O nome do arquivo deve ser '+nome+'.');
+   const tt=pars.find(p=>/pr[aá]tica de digita[cç][aã]o/i.test(p.t));if(!tt)z.push('Não achei o título “Prática de digitação”.');else{if(!/<w:jc w:val="(center|centered)"\/>/.test(tt.x))z.push('O título não está centralizado.');if(!/<w:b\/>|<w:b w:val="(1|true|on)"\/>/.test(tt.x)&&!/w:val="(T[ií]tulo|Title|Heading|Ttulo)/.test(tt.x))z.push('O título não está em negrito.');if(!/<w:sz w:val="28"\/>/.test(tt.x)&&!/w:val="(T[ií]tulo|Title|Heading|Ttulo)/.test(tt.x))z.push('O título não está no tamanho 14.')}
+   const corpo=pars.filter(p=>p!==tt&&!/^digitado por/i.test(p.t)&&p.t.split(' ').length>=8);const nl=pars.find(p=>/^digitado por/i.test(p.t));
+   if(!nl)z.push('Faltou a linha “Digitado por: '+esc(S.nome)+'”.');else{if(sem(nl.t).replace(/\s+/g,' ')!==sem('Digitado por: '+S.nome))z.push('A linha do nome deve ser: Digitado por: '+esc(S.nome)+'.');if(!/<w:jc w:val="(right|end)"\/>/.test(nl.x))z.push('A linha do nome não está alinhada à direita.')}
+   if(corpo.length<2)z.push('Não achei os dois parágrafos do texto.');
+   corpo.forEach((p,k)=>{if(!/<w:jc w:val="both"\/>/.test(p.x))z.push(`O ${k+1}º parágrafo não está justificado.`);if(!/w:ascii="Arial"/.test(p.x))z.push(`O ${k+1}º parágrafo não está na fonte Arial.`);if(!/<w:sz w:val="24"\/>/.test(p.x))z.push(`O ${k+1}º parágrafo não está no tamanho 12.`)});
+   const r=compara(MODELO.join(' '),corpo.map(p=>p.t).join(' '));S.dig={prec:r.prec,er:r.er.length};salva();
+   $('#rel').innerHTML=`<div class="res"><div>Precisão do texto<b>${r.prec}%</b></div><div>Palavras com erro<b>${r.er.length}</b></div><div>Formatação<b>${z.length?z.length+' a corrigir':'certa'}</b></div></div>${r.er.length?`<p style="margin:6px 0 2px;font-weight:700">Palavras para corrigir no Word:</p><table class="erros"><tr><td><b>Esperado</b></td><td><b>Você digitou</b></td></tr>${r.er.slice(0,12).map(([a,b])=>`<tr><td class="c">${esc(a||'(nada)')}</td><td class="e">${esc(b||'(faltou)')}</td></tr>`).join('')}</table>${r.er.length>12?`<p style="color:var(--suave)">e mais ${r.er.length-12}…</p>`:''}`:''}`;
+   if(r.prec<97)z.unshift(`A precisão precisa ser de pelo menos 97%. Corrija as palavras da lista, salve (Ctrl+B) e escolha o arquivo de novo.`);
+   if(z.length)erro('Ainda falta:<ul>'+z.map(y=>'<li>'+y+'</li>').join('')+'</ul>');else{certo(`Texto com ${r.prec}% de precisão e formatação certa.`);pronto()}}}});
+
+// ---------- 5. PDF e backup ----------
+E.push({aba:'PDF',t:'PDF e cópia de segurança',p:'O instrutor recebe o trabalho em PDF, que abre igual em qualquer computador. E quem trabalha com arquivo sempre guarda uma cópia.',
+ como:`<ol class="passos"><li>No Word, com o documento aberto: <b>Arquivo › Salvar como</b> (ou <kbd>F12</kbd>).</li><li>Em <b>Tipo</b>, escolha <b>PDF</b>. Mantenha o mesmo nome e a pasta <b>Digitacao</b>. Clique em Salvar.</li><li>No Explorador, dentro de <b>Digitacao</b>, crie a subpasta <b>Backup</b>.</li><li>Selecione o arquivo <b>.docx</b>, <b>copie</b> (<kbd>Ctrl</kbd>+<kbd>C</kbd>), entre em Backup e <b>cole</b> (<kbd>Ctrl</kbd>+<kbd>V</kbd>).</li></ol><div class="dica">Com as extensões ligadas, você vê a diferença: <b>.docx</b> é do Word (dá para editar), <b>.pdf</b> é para enviar e imprimir.</div>`,
+ run:()=>{const b='digitacao-'+prim();$('#w').innerHTML=`<p>Ao final, a pasta tem que ficar assim:</p><div class="sim" style="padding:10px 14px;font-family:var(--mono);font-size:14px;line-height:1.9">${pastaArq()} Digitacao<br>&nbsp;&nbsp;&nbsp;${pastaArq()} Backup<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;${pastaArq(1)} ${b}.docx <span style="color:var(--suave)">(a cópia)</span><br>&nbsp;&nbsp;&nbsp;${pastaArq(1)} ${b}.docx<br>&nbsp;&nbsp;&nbsp;${pastaArq(1)} ${b}.pdf<br>&nbsp;&nbsp;&nbsp;${pastaArq(1)} leia-me.txt</div><p style="margin-top:14px">Escolha a pasta <b>Digitacao</b>:</p><label class="envia">Escolher a pasta Digitacao<input type="file" id="fl" webkitdirectory></label>`;
+  $('#fl').onchange=async()=>{const fs=[...$('#fl').files];$('#fl').value='';if(!fs.length)return erro('A pasta está vazia ou não foi escolhida.');const r=(fs[0].webkitRelativePath||'').split('/')[0];if(sem(r)!=='digitacao')return erro(`Você escolheu “${esc(r)}”. Escolha a pasta Digitacao.`);
+   const p=n=>fs.find(f=>sem(f.webkitRelativePath)===n);const z=[];if(!p('digitacao/'+b+'.docx'))z.push('Falta o '+b+'.docx na pasta Digitacao.');const pdf=p('digitacao/'+b+'.pdf');if(!pdf)z.push('Falta o '+b+'.pdf. Salve como PDF pelo Word.');else{const h=new Uint8Array(await pdf.slice(0,5).arrayBuffer());if(String.fromCharCode(...h)!=='%PDF-')z.push('O arquivo .pdf não é um PDF de verdade. Use Salvar como › Tipo PDF, não só renomear.')}
+   if(!fs.some(f=>/^digitacao\/backup\/.+\.docx$/.test(sem(f.webkitRelativePath))))z.push('Não achei a cópia do .docx dentro de Digitacao › Backup.');if(!p('digitacao/leia-me.txt'))z.push('O leia-me.txt sumiu da pasta Digitacao.');
+   if(z.length)erro('Confira:<ul>'+z.map(x=>'<li>'+x+'</li>').join('')+'</ul>');else{certo('Pasta completa: Word, PDF, cópia e leia-me.');pronto()}}}});
+
+// ---------- Sala de Aula simulada ----------
+function salaSim(alvo,cfg){const st={aba:'mural',det:false,anexos:[],entregue:false,menu:false,dlg:false,coment:[],aviso:cfg.aviso||''};const tur=S.turma==='Manhã'?'APB.035.008':'APB.035.009';
+ const A=(id,html,tag='span',extra='')=>`<${tag} class="alvoS" data-a="${id}" ${extra}>${html}</${tag}>`;
+ const m=()=>{let c='';
+  if(st.det){c=`<div class="det"><div><p style="margin:0 0 4px"><button data-a="voltar" style="min-height:28px;padding:2px 10px;font-size:13px">← Voltar</button></p><h3 style="margin:6px 0 2px;font-size:20px;color:var(--az)">Prática de digitação no Word</h3><p style="margin:0;color:var(--suave);font-size:13px">Instrutor SENAI · ${A('pontos','100 pontos')} · ${A('prazo','Data de entrega: 12 de dez., 18:00')}</p><hr style="border:0;border-top:1px solid var(--linha)">${A('instr','<p style="margin:0">Digite o texto da oficina no Word, salve também em PDF e anexe <b>o PDF</b> aqui. Depois clique em <b>Entregar</b>.</p>','div')}<hr style="border:0;border-top:1px solid var(--linha)">${A('coment-turma','<p style="margin:0;font-size:13px;color:var(--suave)">Comentários da turma: <i>Adicionar comentário para a turma…</i></p>','div')}</div>
+   <div class="card"><div style="display:flex;justify-content:space-between;align-items:center"><b>Seu trabalho</b>${A('status',st.entregue?'<span class="st en">Entregue</span>':'<span class="st at">Atribuído</span>')}</div>
+   ${st.anexos.map((a,k)=>`<div class="anx"><span>${esc(a)}</span>${st.entregue?'':`<button data-x="${k}" aria-label="Remover anexo">×</button>`}</div>`).join('')}
+   ${st.entregue?'':`<button data-a="add" style="width:100%;margin:8px 0 4px;font-size:13px;min-height:36px">+ Adicionar ou criar</button>${st.menu?`<div class="menu">${['Google Drive','Link','Arquivo','Documentos'].map(o=>`<button data-o="${o}">${o}</button>`).join('')}</div>`:''}`}
+   <button data-a="${st.entregue?'cancelar':'entregar'}" class="${st.entregue?'':'az'}" style="width:100%;font-size:13px;min-height:36px;margin-top:4px">${st.entregue?'Cancelar envio':st.anexos.length?'Entregar':'Marcar como concluído'}</button>
+   ${st.aviso?`<p style="font-size:13px;background:#FFF3C4;padding:6px 8px;border-radius:4px;margin:10px 0 0">${st.aviso}</p>`:''}
+   ${A('coment-part',`<div style="margin-top:12px;border-top:1px solid var(--linha);padding-top:8px;font-size:13px"><b>Comentários particulares</b>${st.coment.map(t=>`<p style="margin:4px 0;color:var(--suave)">Você: ${esc(t)}</p>`).join('')}<div style="display:flex;gap:4px;margin-top:4px"><input id="cp" class="inp" style="padding:5px 8px;font-size:13px" placeholder="Adicionar comentário para o instrutor"><button id="cpb" style="min-height:30px;padding:2px 10px;font-size:13px">Enviar</button></div></div>`,'div')}</div></div>`}
+  else if(st.aba==='mural')c=`<div class="ban"><b>Informática Básica</b>${tur} · Aprendizagem SENAI SIG / Correios</div><div class="cont">${A('post-ativ','<span class="bo"></span><span>Instrutor SENAI postou uma nova atividade: <b>Prática de digitação no Word</b><br><small style="color:var(--suave)">11 de dez.</small></span>','button','class="post alvoS"')}<div class="post" style="cursor:default"><span class="bo" style="background:var(--la)"></span><span>Aviso: amanhã a aula começa no laboratório 2.</span></div></div>`;
+  else if(st.aba==='ativ')c=`<div class="cont"><p style="font-weight:700;color:var(--az);margin:10px 0 4px">Semana 2</p>${A('post-ativ','<span class="bo"></span><span><b>Prática de digitação no Word</b><br><small style="color:var(--suave)">Data de entrega: 12 de dez., 18:00</small></span>','button','class="post alvoS"')}<div class="post" style="cursor:default"><span class="bo" style="background:#8A97B1"></span><span>Currículo em PDF<br><small style="color:var(--suave)">Sem data de entrega</small></span></div></div>`;
+  else c=`<div class="cont"><p style="font-weight:700;color:var(--az);margin:10px 0 4px;border-bottom:1px solid var(--linha)">Professores</p><p>Instrutor SENAI</p><p style="font-weight:700;color:var(--az);margin:14px 0 4px;border-bottom:1px solid var(--linha)">Colegas de turma</p><p>${esc(S.nome)}</p><p style="color:var(--suave)">e mais 18 alunos</p></div>`;
+  alvo.innerHTML=`<div class="sim sala" style="position:relative"><div class="tb">Sala de Aula<span class="etiq">simulação para treino</span></div><div class="sh">${['mural','ativ','pessoas'].map(t=>`<button data-a="tab-${t}" class="${!st.det&&st.aba===t?'on':''}">${{mural:'Mural',ativ:'Atividades',pessoas:'Pessoas'}[t]}</button>`).join('')}</div>${c}${st.dlg?`<div class="dlg"><div><b>Entregar seu trabalho?</b><p style="font-size:14px">Será enviado: ${st.anexos.map(esc).join(', ')}</p><div style="display:flex;justify-content:flex-end;gap:6px"><button id="dn">Cancelar</button><button id="ds" class="az">Entregar</button></div></div></div>`:''}</div><input type="file" id="sf" hidden>`;
+  alvo.querySelectorAll('[data-a]').forEach(el=>el.onclick=ev=>{if(ev.target.closest('#cp,#cpb')){if(!el._t||Date.now()-el._t>800){el._t=Date.now();cfg.clique&&cfg.clique(el.dataset.a)}return}ev.stopPropagation();const id=el.dataset.a;if(cfg.clique&&cfg.clique(id)===false)return;faz(id)});
+  alvo.querySelectorAll('[data-x]').forEach(b=>b.onclick=ev=>{ev.stopPropagation();st.anexos.splice(+b.dataset.x,1);m()});
+  alvo.querySelectorAll('[data-o]').forEach(b=>b.onclick=ev=>{ev.stopPropagation();st.menu=false;if(b.dataset.o!=='Arquivo'){erro('Para mandar um arquivo do computador, a opção é Arquivo.');m();return}$('#sf').click()});
+  $('#sf').onchange=()=>{const f=$('#sf').files[0];if(f){st.anexos.push(f.name);cfg.anexou&&cfg.anexou(f)}m()};
+  if($('#cpb'))$('#cpb').onclick=()=>{const v=$('#cp').value.trim();if(!v)return;st.coment.push(v);cfg.comentou&&cfg.comentou(v);m()};
+  if(st.dlg){$('#dn').onclick=()=>{st.dlg=false;m()};$('#ds').onclick=()=>{st.dlg=false;st.entregue=true;cfg.entregou&&cfg.entregou([...st.anexos]);m()}}};
+ const faz=id=>{if(id.startsWith('tab-')){st.aba=id.slice(4);st.det=false}else if(id==='post-ativ')st.det=true;else if(id==='voltar')st.det=false;else if(id==='add')st.menu=!st.menu;else if(id==='entregar'){if(!st.anexos.length){erro('Não tem nenhum anexo. Marcar como concluído sem arquivo não manda o trabalho.');return}if(cfg.antesEntregar&&cfg.antesEntregar([...st.anexos])===false)return;st.dlg=true}else if(id==='cancelar'){st.entregue=false;cfg.cancelou&&cfg.cancelou()}m()};
+ st.set=(k,v)=>{st[k]=v;m()};m();return st}
+E.push({aba:'Sala',t:'Conhecendo o Google Sala de Aula',p:'Antes de entregar, aprenda a ler a sala: onde ficam as atividades, o prazo, os pontos e a situação do seu trabalho.',
+ como:`<ol class="passos"><li><b>Mural</b>: avisos e novidades da turma, do mais novo para o mais antigo.</li><li><b>Atividades</b>: todas as tarefas, organizadas por tema ou semana.</li><li><b>Pessoas</b>: instrutor e colegas da turma.</li><li>Dentro da atividade: <b>instruções</b>, <b>pontos</b> e <b>data de entrega</b>.</li><li>No quadro <b>Seu trabalho</b>: a situação (<b>Atribuído</b>, <b>Entregue</b>, <b>Ausente</b> ou <b>Entregue com atraso</b>), os anexos e o botão <b>Entregar</b>.</li><li><b>Comentário da turma</b> todo mundo vê. <b>Comentário particular</b> só você e o instrutor.</li></ol><div class="dica">Entrar na turma: <b>+ › Participar da turma</b> e digite o código que o instrutor passou.</div>`,
+ run:()=>{const T=[['Você está no Mural. Clique na aba onde ficam <b>todas as atividades</b> da turma.','tab-ativ'],['Abra a atividade <b>Prática de digitação no Word</b>.','post-ativ'],['Clique na <b>data de entrega</b>.','prazo'],['Clique em <b>quantos pontos</b> a atividade vale.','pontos'],['Clique onde aparece a <b>situação</b> do seu trabalho (se já foi entregue).','status'],['Clique nas <b>instruções</b> do instrutor.','instr'],['Clique onde você escreve uma dúvida que <b>só o instrutor vê</b>.','coment-part'],['Clique onde você escreve um comentário que <b>a turma toda vê</b>.','coment-turma'],['Volte e clique na aba que mostra <b>o instrutor e os colegas</b>.','tab-pessoas']];let k=0;
+  $('#w').innerHTML='<div class="sub" id="sub"></div><div class="dica" id="pg" style="margin-top:0"></div><div id="s"></div>';
+  const pg=()=>{$('#sub').innerHTML=`<span class="on">Passeio ${Math.min(k+1,T.length)} de ${T.length}</span>`;$('#pg').innerHTML=T[k][0]};pg();
+  salaSim($('#s'),{clique:id=>{if(k>=T.length)return true;if(['add','entregar','voltar'].includes(id)&&id!==T[k][1]){if(id==='voltar'&&T[k][1]==='tab-pessoas')return true;erro('Agora é só observar: siga o pedido em destaque.');return false}if(id===T[k][1]){som([660]);k++;limpa();if(k>=T.length){$('#sub').innerHTML='<span class="ok">Passeio completo</span>';$('#pg').innerHTML='Agora responda:';setTimeout(()=>quiz($('#s'),[['A situação <b>Atribuído</b> quer dizer…','Você ainda não entregou',['Já foi corrigido','Você entregou atrasado','O instrutor apagou']].map(x=>typeof x==='string'?x.replace(/<\/?b>/g,''):x),['Anexei o arquivo, mas não cliquei em Entregar. O instrutor recebe?','Não, o trabalho só vai quando clico em Entregar',['Sim, recebe na hora','Recebe só o nome do arquivo','Recebe depois do prazo']],['Entreguei o arquivo errado. O que eu faço?','Cancelar envio, trocar o arquivo e entregar de novo',['Nada, não tem volta','Mandar outro e-mail para a turma','Apagar a turma']],['Entreguei depois da data de entrega. Como aparece?','Entregue com atraso',['Atribuído','Ausente para sempre','Não aparece nada']],['Quero perguntar só para o instrutor sobre a minha nota. Uso…','Comentário particular',['Comentário da turma','O Mural','A aba Pessoas']]],pronto),500);return true}pg();return true}if(id.startsWith('tab-')||id==='post-ativ'||id==='voltar'){erro('Esse não é o lugar pedido agora.');return false}erro('Não é aí. Leia o pedido de novo.');return false}})}});
+E.push({aba:'Entrega',t:'Simulação de entrega',p:'Treine a entrega completa com o seu arquivo de verdade, inclusive o que fazer quando manda o arquivo errado.',
+ como:`<ol class="passos"><li>Abra a atividade e clique em <b>+ Adicionar ou criar › Arquivo</b>.</li><li>Na janela do Windows, vá até <b>Documentos › Digitacao</b>, escolha o arquivo e clique em <b>Abrir</b>.</li><li>Confira o anexo no quadro <b>Seu trabalho</b>. O <b>×</b> remove um anexo errado.</li><li>Clique em <b>Entregar</b> e confirme. A situação muda para <b>Entregue</b>.</li><li>Errou? Clique em <b>Cancelar envio</b>, troque o anexo e entregue de novo.</li></ol><div class="dica">Sem anexo, o botão vira <b>Marcar como concluído</b>, e o instrutor não recebe arquivo nenhum.</div>`,
+ run:()=>{const b='digitacao-'+prim();let fase=0;$('#w').innerHTML='<div class="dica" id="pg" style="margin-top:0"></div><div id="s"></div>';
+  const pg=t=>{$('#pg').innerHTML=t};pg(`<b>Pedido 1:</b> anexe o seu arquivo do <b>Word</b> (${b}.docx) e entregue.`);
+  const sala=salaSim($('#s'),{
+   anexou:f=>{const n=f.name.toLowerCase().replace(/\s*\(\d+\)/,'');if(!n.startsWith(b))erro('Esse arquivo não é o seu da oficina. Remova com o × e escolha o certo.')},
+   antesEntregar:an=>{const n=an.map(x=>x.toLowerCase().replace(/\s*\(\d+\)/,''));if(fase===0){if(n.length!==1||n[0]!==b+'.docx'){erro('O pedido 1 é entregar só o '+b+'.docx.');return false}}if(fase===1){if(n.length!==1||n[0]!==b+'.pdf'){erro('Agora deve ir só o '+b+'.pdf (tire o .docx com o ×).');return false}}return true},
+   entregou:()=>{som([660]);if(fase===0){fase=1;setTimeout(()=>{sala.set('aviso','<b>Comentário particular do instrutor:</b> Recebi o Word, mas eu pedi o PDF! Cancele o envio, troque pelo PDF e entregue de novo.');pg('<b>Pedido 2:</b> o instrutor pediu o PDF. Cancele o envio, tire o .docx, anexe o <b>'+b+'.pdf</b> e entregue de novo.')},500)}else if(fase===1){fase=2;sala.set('aviso','');pg('<b>Pedido 3:</b> escreva um <b>comentário particular</b> para o instrutor avisando que trocou o arquivo pelo PDF.')}},
+   cancelou:()=>{if(fase===0)erro('Ainda não era para cancelar.')},
+   comentou:v=>{if(fase!==2){erro('Primeiro faça o pedido em destaque.');return}if(v.split(/\s+/).length<5||!/pdf/i.test(v))return erro('Escreva uma frase completa avisando que mandou o PDF.');certo('Entrega treinada do começo ao fim.');pronto()},
+   clique:id=>{if(id==='coment-turma'&&fase===2){erro('Comentário da turma todo mundo vê. Use o particular.');return false}return true}})}});
+E.push({aba:'De verdade',t:'Entrega no Google Sala de Aula de verdade',p:'Agora é para valer: a entrega vai para o instrutor.',
+ como:`<ol class="passos"><li>Abra uma aba nova (<kbd>Ctrl</kbd>+<kbd>T</kbd>) e entre em <b>classroom.google.com</b> com a sua conta.</li><li>Se ainda não está na turma: <b>+ › Participar da turma</b> e digite o código <b class="mono" style="color:var(--la)">${'pkdhkmvw'}</b> (manhã) ou <b class="mono" style="color:var(--la)">jgsmnhql</b> (tarde).</li><li>Abra <b>Atividades › Prática de digitação no Word</b>.</li><li><b>+ Adicionar ou criar › Arquivo</b> e escolha o seu <b>PDF</b> em Documentos › Digitacao.</li><li>Clique em <b>Entregar</b> e confirme. Confira se apareceu <b>Entregue</b>.</li></ol><div class="dica">Use sua própria conta. Se o computador estiver com a conta de outra pessoa, saia dela antes.</div>`,
+ run:()=>{const b='digitacao-'+prim()+'.pdf';$('#w').innerHTML=`<p>Marque cada item quando tiver feito na sala de verdade:</p>${[`Entrei no Google Sala de Aula com a minha conta`,`Abri a atividade Prática de digitação no Word`,`Anexei o ${b}`,`Cliquei em Entregar e confirmei`,`A situação mudou para Entregue`].map((t,k)=>`<label class="check"><input type="checkbox" class="ck">${esc(t)}</label>`).join('')}<div class="rodape"><button class="la" id="bf" disabled>Terminei a oficina</button></div>`;
+  $$('.ck').forEach(c=>c.onchange=()=>$('#bf').disabled=!$$('.ck').every(x=>x.checked));$('#bf').onclick=()=>pronto()}});
+
+// ---------- fim ----------
+function fim(){$('#abas').innerHTML=E.map((x,k)=>`<div class="aba feita"><b>${k+1}</b>${x.aba}</div>`).join('')+'<div class="aba agora"><b>✓</b>Fim</div>';if(!S.fimT){S.fimT=Date.now();salva()}
+ const media=Math.round(E.reduce((a,_,k)=>a+(S.pt[k]||0),0)/E.length);
+ $('#folha').innerHTML=`<div class="topo-folha"><div class="numero">OK</div><div><h2>Oficina concluída, ${esc(S.nome.split(' ')[0])}!</h2><p>Veja o resultado de cada etapa. Salve o relatório em PDF e entregue como o instrutor pedir.</p></div></div><div class="fimc"><div class="res">${E.map((e,k)=>`<div>${k+1}. ${esc(e.t)}<b>${S.pt[k]==null?'—':S.pt[k]+'%'}</b></div>`).join('')}</div><p style="font-size:18px"><b>Desempenho geral: ${media}%</b>${S.dig?` &nbsp; Precisão da digitação no Word: ${S.dig.prec}%`:''}</p><div class="rodape"><button class="la" id="bpdf">Salvar relatório em PDF</button><button id="bdel">Terminei: apagar meus dados deste computador</button></div><p style="font-size:14px;color:var(--suave)">No PDF: em Destino, escolha <b>Salvar como PDF</b>.</p></div>`;
+ $('#bpdf').onclick=()=>{const d=new Date(S.fimT);$('#pdf').innerHTML=`<div class="pc"><img src="assets/senai-azul.png" alt=""><div><b>P. de Aprendizagem B. em Assistente de Gestão Industrial</b><span>Informática Básica, SENAI SIG / Correios</span></div></div><h1>Oficina do Word: relatório</h1><table class="d"><tr><th>Aprendiz</th><td>${esc(S.nome)}</td><th>Turma</th><td>${S.turma==='Manhã'?'APB.035.008, manhã':'APB.035.009, tarde'}</td></tr><tr><th>Data</th><td>${d.toLocaleDateString('pt-BR')}</td><th>Desempenho geral</th><td>${media}%</td></tr>${S.dig?`<tr><th>Digitação no Word</th><td colspan="3">Precisão ${S.dig.prec}%</td></tr>`:''}</table><table><thead><tr><th>Etapa</th><th>Assunto</th><th>Resultado</th></tr></thead><tbody>${E.map((e,k)=>`<tr><td>${k+1}</td><td>${esc(e.t)}</td><td>${S.pt[k]==null?'—':S.pt[k]+'%'}${S.err[k]?` (${S.err[k]} erro${S.err[k]>1?'s':''})`:''}</td></tr>`).join('')}</tbody></table><p><b>Arquivos de verdade criados:</b> Documentos › Digitacao › leia-me.txt, digitacao-${prim()}.docx, digitacao-${prim()}.pdf e Backup.</p>${S.lib?`<p>Etapas liberadas pelo instrutor: ${S.lib}.</p>`:''}`;const t=document.title;document.title='Oficina do Word - '+S.nome;print();setTimeout(()=>document.title=t,800)};
+ $('#bdel').onclick=()=>{if(confirm('Apagar seu nome e seu progresso deste computador? Salve o PDF antes.')){localStorage.removeItem('oficina-word');location.reload()}}}
+function entrada(){$('#jan').innerHTML=`<div class="jt">Oficina do Word</div><div class="jc"><p style="margin:0">Oito etapas, uma depois da outra: Menu Iniciar, Gerenciador de Tarefas, pastas, digitação no Word, PDF e entrega no Google Sala de Aula. Cada folha tem o <b>Como fazer</b> de um lado e a <b>Sua vez</b> do outro.</p><label for="nm">Seu nome e sobrenome</label><input id="nm" class="inp" maxlength="50" autocomplete="off" placeholder="Ex.: Ana Souza"><label>Sua turma</label><div class="tur"><button data-t="Manhã">APB.035.008, manhã</button><button data-t="Tarde">APB.035.009, tarde</button></div><p style="font-size:13px;color:var(--suave)">Seu nome fica só neste computador. Use o mesmo nome no Word.</p></div><div class="jr"><button class="la" id="go" disabled>Abrir a primeira folha</button></div>`;$('#veu').classList.add('on');
+ let tu='';const pode=()=>$('#go').disabled=!($('#nm').value.trim().split(/\s+/).length>=2&&tu);$('#nm').oninput=pode;$$('.tur button').forEach(b=>b.onclick=()=>{tu=b.dataset.t;$$('.tur button').forEach(x=>x.classList.toggle('on',x===b));pode()});
+ $('#go').onclick=()=>{S={nome:$('#nm').value.trim().replace(/\s+/g,' '),turma:tu,i:0,err:{},pt:{}};salva();$('#veu').classList.remove('on');roda()};$('#nm').focus()}
+if(!S)entrada();else roda();
+}
+</script>
+</body>
+</html>
